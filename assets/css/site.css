@@ -190,6 +190,11 @@ nav a[aria-current=page]::after {
   margin-bottom: 12px;
 }
 
+.home-bio strong {
+  color: #b34f3d;
+  font-weight: 700;
+}
+
 .home-bio a,.bio a,.news-row a {
   border-bottom: 1px solid #a6a096;
 }
@@ -332,7 +337,7 @@ nav a[aria-current=page]::after {
 
 .directory-link {
   display: grid;
-  grid-template-columns: 22px 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 10px;
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
@@ -438,6 +443,11 @@ nav a[aria-current=page]::after {
   padding-block: 52px 34px;
 }
 
+.directory-grid .index-num,
+.page-intro > .eyebrow {
+  display: none;
+}
+
 .page-intro h1,.article h1,.cv-heading h1 {
   font-family: Georgia,'Times New Roman',serif;
   font-size: clamp(48px,7vw,84px);
@@ -468,16 +478,71 @@ nav a[aria-current=page]::after {
 }
 
 .research-row img {
-  width: 100%;
-  aspect-ratio: 1.55;
+  width: 240px;
+  height: 155px;
+  max-width: 100%;
   object-fit: contain;
-  background: #eeeae1;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.research-row img.is-lifted,
+.research-row img:hover {
+  transform: translateY(-7px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(35, 28, 20, .16);
 }
 
 .research-row h2 {
-  font-size: clamp(23px,3vw,31px);
+  font-size: clamp(15px,1.6vw,20px);
   margin: 12px 0;
 }
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin: .15rem 0 1rem;
+}
+
+.filter-button {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: .2rem .35rem;
+  font-size: 12px;
+  cursor: pointer;
+  font: inherit;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.filter-button:hover,
+.filter-button.is-active {
+  border-bottom-color: #b34f3d;
+  background: transparent;
+  color: #b34f3d;
+}
+
+.research-row[hidden],
+.pub[hidden] { display: none; }
+
+.research-row details summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.research-row details summary::-webkit-details-marker { display: none; }
+
+.research-row details summary h2::after {
+  content: '＋';
+  float: right;
+  font-size: .75em;
+  font-weight: 400;
+}
+
+.research-row details[open] summary h2::after { content: '－'; }
 
 .research-row p {
   font-size: 14px;
@@ -490,7 +555,7 @@ nav a[aria-current=page]::after {
 }
 
 .authors strong {
-  color: var(--fg);
+  color: #b34f3d;
   font-weight: 700;
 }
 
@@ -1001,10 +1066,4 @@ nav a[aria-current=page]::after {
 
 .cv-actions .cv-pill {
   white-space: nowrap;
-}
-
-/* Highlight bold text in About page */
-.bio strong {
-  color: #A24E30;
-  font-weight: 700;
 }

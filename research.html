@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="Lei Han &mdash; HCI, design and digital culture." name="description"/>
+  <meta content="#f8f5ef" name="theme-color"/>
+
+  <title>Research &mdash; Lei Han</title>
+
+  <link href="assets/images/mark.svg" rel="icon" type="image/svg+xml"/>
+  <link href="assets/css/site.css" rel="stylesheet"/>
+  <script defer src="assets/js/site.js"></script>
+</head>
+
+
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+
+      <a class="wordmark" href="index.html">
+        LEI HAN<span class="mark">✳</span>
+      </a>
+
+      <button
+        class="menu"
+        aria-controls="nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+        Menu <span>+</span>
+      </button>
+
+      <nav aria-label="Main navigation" id="nav">
+        <a href="index.html">Home</a>
+        <a href="publications.html">Publications</a>
+        <a href="art.html">Art &amp; Design</a>
+        <a href="about.html">About</a>
+        <a href="journal.html">Blog</a>
+        <a href="mailto:lhan229@connect.hkust-gz.edu.cn">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+
+  <main id="main">
+
+    <!-- PAGE INTRODUCTION -->
+
+    <section class="wrap page-intro">
+
+      <div class="eyebrow">01 / LEI HAN</div>
+
+      <h1>
+        Research<span class="dot">.</span>
+      </h1>
+
+    </section>
+
+    <section class="wrap section research-filters" aria-label="Research filters">
+      <div class="filter-row" role="group" aria-label="Filter research papers">
+        <button class="filter-button is-active" data-filter="all" type="button">All</button>
+        <button class="filter-button" data-filter="heritage" type="button">Cultural Heritage</button>
+        <button class="filter-button" data-filter="embodied-ai" type="button">Embodied AI</button>
+      </div>
+    </section>
+
+
+    <!-- ==================== RESEARCH PROJECTS ==================== -->
+
+    <section class="wrap section research-list">
+
+
+      <!-- ================================================== -->
+      <!-- 新论文上传位置 / NEW PAPER UPLOAD -->
+      <!-- ================================================== -->
+
+      <!--
+        【中文提示：以后新增论文请在这里添加】
+
+        1. 将论文配图上传到：
+           assets/images/
+
+        2. 将 BibTeX 引用文件上传到：
+           assets/bib/
+
+        3. 复制下方任意一篇完整的
+           <article class="research-row">...</article>
+           模块，粘贴到本注释下方。
+
+        4. 更新以下信息：
+           - 论文 ID
+           - 会议名称与年份
+           - 论文标题
+           - 作者名单
+           - 论文摘要
+           - 图片文件路径
+           - Paper 链接
+           - Citation 链接
+
+        5. 新论文放在最前面，按照发表时间倒序排列。
+
+        6. 如果论文不需要配图：
+           删除对应的 <img> 标签，
+           并设置：
+           style="grid-template-columns: 1fr;"
+
+        注意：请保留此上传位置，方便以后更新论文。
+      -->
+
+
+      <!-- ==================== 01 / COSTAGE ==================== -->
+
+      <article class="research-row" id="costage">
+
+        <img
+          src="assets/images/costage.webp"
+          alt="Project figure for CoStage"
+          loading="lazy"
+        />
+
+        <div>
+
+          <div class="eyebrow">
+            DIS 2026 / Embodied AI
+          </div>
+
+          <h2>
+            CoStage: An Embodied AI Co-Creation System for
+            Children’s Performative Storytelling with Robots
+          </h2>
+
+          <p class="authors">
+            Junrong Song*, Huanyi Wan*,
+            <strong>Lei HAN</strong>,
+            Yinghao Gao, David Yip, Xin Tong
+          </p>
+
+          <p>
+            We present CoStage, an AI-supported embodied co-creation
+            platform that combines LLM-based story generation with
+            multi-robot stage performance to support children's
+            storytelling and spatial imagination. By enabling
+            children to direct robot actors on a tangible 360°
+            stage, CoStage transforms written stories into embodied
+            performances. A within-subjects study (N = 24) showed
+            that robot enactment increased immersion, enhanced
+            directorial agency, supported spatial understanding,
+            and encouraged iterative storytelling. Our findings
+            highlight the potential of embodied AI co-creation
+            for fostering children's narrative engagement and
+            spatial cognition.
+          </p>
+
+          <div class="link-row">
+
+            <a
+              class="mini-link"
+              href="https://dl.acm.org/doi/10.1145/3800645.3813101"
+              rel="noopener"
+              target="_blank">
+              Paper ↗
+            </a>
+
+            <a
+              class="mini-link"
+              href="assets/bib/costage.bib"
+              download>
+              Citation ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- ==================== 02 / GEN-DIAOLOU ==================== -->
+
+      <article class="research-row" id="gen-diaolou">
+
+        <img
+          src="assets/images/gen-diaolou.png"
+          alt="Project figure for Gen-Diaolou"
+          loading="lazy"
+        />
+
+        <div>
+
+          <div class="eyebrow">
+            CHI 2026 / Digital cultural heritage
+          </div>
+
+          <h2>
+            Gen-Diaolou: An Integrated AI-Assisted Interactive
+            System for Diachronic Understanding and Preservation
+            of the Kaiping Diaolou
+          </h2>
+
+          <p class="authors">
+            <strong>Lei HAN</strong>,
+            Yi GAO, Xuanchen LU, Bingyuan WANG,
+            Lujin ZHANG, Zeyu WANG, David Yip
+          </p>
+
+          <p>
+            This research explores how AI-assisted interactive
+            systems can support architectural heritage understanding
+            and preservation. Focusing on the UNESCO World Heritage
+            site Kaiping Diaolou and Villages, we conducted a
+            formative study (N=14) to identify challenges and
+            opportunities for AI in heritage engagement. Based on
+            these insights, we designed Gen-Diaolou, an AI-assisted
+            system for heritage learning and preservation awareness.
+            Findings from a pilot study (N=18) and a museum field
+            study (N=26) suggest that Gen-Diaolou can enhance
+            visitors' understanding of heritage evolution and
+            promote preservation awareness, offering design
+            implications for future human–AI collaboration in
+            digital cultural heritage.
+          </p>
+
+          <div class="link-row">
+
+            <a
+              class="mini-link"
+              href="https://dl.acm.org/doi/full/10.1145/3772318.3790720"
+              rel="noopener"
+              target="_blank">
+              Paper ↗
+            </a>
+
+            <a
+              class="mini-link"
+              href="assets/bib/gen-diaolou.bib"
+              download>
+              Citation ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- ==================== 03 / EYE2RECALL ==================== -->
+
+      <article class="research-row" id="eye2recall">
+
+        <img
+          src="assets/images/eye2recall.webp"
+          alt="Project figure for Eye2Recall"
+          loading="lazy"
+        />
+
+        <div>
+
+          <div class="eyebrow">
+            IUI 2026 / Embodied AI
+          </div>
+
+          <h2>
+            Eye2Recall: Exploring the Design of Enhancing
+            Reminiscence Activities via Eye Tracking-Based
+            LLM-Powered Interaction Experience for Older Adults
+          </h2>
+
+          <p class="authors">
+            <strong>Lei HAN</strong>,
+            Mingnan WEI, Qiongyan CHEN, Anqi WANG,
+            Kefei LIU, Rongrong CHEN, David Yip
+          </p>
+
+          <p>
+            We present Eye2Recall, an LLM-powered reminiscence
+            system that combines eye tracking and natural language
+            interaction to support older adults' photo-based
+            reminiscence. Informed by expert interviews, the system
+            uses gaze to identify visual interests and facilitate
+            mixed-initiative conversations. A user study with ten
+            older adults suggests that Eye2Recall can provide a
+            more natural and engaging reminiscence experience,
+            offering insights for the design of accessible
+            AI-supported technologies for positive aging.
+          </p>
+
+          <div class="link-row">
+
+            <a
+              class="mini-link"
+              href="https://dl.acm.org/doi/10.1145/3742413.3789085"
+              rel="noopener"
+              target="_blank">
+              Paper ↗
+            </a>
+
+            <a
+              class="mini-link"
+              href="assets/bib/eye2recall.bib"
+              download>
+              Citation ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- ==================== 04 / DREAM THE DREAM ==================== -->
+<!-- Dream the Dream / No image -->
+
+<article
+  class="research-row"
+  id="dream-the-dream"
+  style="grid-template-columns: 1fr;">
+
+  <div>
+
+    <div class="eyebrow">
+      DIS 2026 / Participatory design
+    </div>
+
+    <h2>
+      Dream the Dream: Futuring Communication between
+      LGBTQ+ and Cisgender Groups in the Metaverse
+    </h2>
+
+    <p class="authors">
+      Anqi Wang, <strong>Lei Han</strong>,
+      Jiahua Dong, Muzhi Zhou, David Yip,
+      Yuyang Wang, Pan Hui
+    </p>
+
+    <p>
+      Digital platforms frequently reproduce heteronormative
+      norms and structural biases, limiting inclusive
+      communication between LGBTQ+ and cisgender individuals.
+      The Metaverse, with its affordances for identity
+      fluidity, presence, and community governance, offers
+      a promising site for reimagining such interactions.
+      To investigate this potential, we conducted
+      participatory design workshops involving LGBTQ+ and
+      cisgender participants, situating them in speculative
+      Metaverse contexts to surface barriers and co-create
+      alternative futures. The workshops followed a
+      three-phase process—identifying challenges, speculative
+      problem-solving, and visualizing futures—yielding
+      socio-spatial-technical solutions across four layers:
+      embodied interaction, negotiated visibility, community
+      formation, and reconfigured norms. These findings
+      highlight the importance of spatial cues and power
+      dynamics in shaping digital encounters. We contribute
+      by (1) articulating challenges of cross-group
+      communication in virtual environments, (2) proposing
+      inclusive design opportunities for the Metaverse,
+      and (3) advancing principles for addressing power
+      geometry in digital space. This work demonstrates
+      futuring as a critical strategy for designing equitable,
+      transformative communication infrastructures.
+    </p>
+
+    <div class="link-row">
+
+      <a
+        class="mini-link"
+        href="https://doi.org/10.1145/3800645.3812884"
+        rel="noopener"
+        target="_blank">
+        Paper ↗
+      </a>
+
+      <a
+        class="mini-link"
+        href="assets/bib/dream-the-dream.bib"
+        download>
+        Citation ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</article>
+
+
+      <!-- ==================== 05 / REFLECTION ==================== -->
+
+      <!--
+        此论文不需要展示图片。
+        保留文字、作者、摘要及 Paper 链接。
+      -->
+
+      <article
+        class="research-row"
+        id="reflection-creative-coding"
+        style="grid-template-columns: 1fr;">
+
+        <div>
+
+          <div class="eyebrow">
+            CSCW 2025 / Human–AI co-creation
+          </div>
+
+          <h2>
+            Pinning “Reflection” on the Agenda: Investigating
+            Reflection in Human–LLM Co-Creation for Creative Coding
+          </h2>
+
+          <p class="authors">
+            Anqi Wang, Zhizhuo Yin, Yulu Hu, Yuanyuan Mao,
+            <strong>Lei HAN</strong>,
+            Tong Xin, Keqing Jiao, Pan Hui
+          </p>
+
+          <p>
+            Large language models (LLMs) are increasingly integrated
+            into creative coding, yet how users reflect, and how
+            different co-creation conditions influence reflective
+            behavior, remains underexplored. This study investigates
+            situated, moment-to-moment reflection in creative coding
+            under two prompting strategies: the entire task
+            invocation (T1) and decomposed subtask invocation (T2),
+            to examine their effects on reflective behavior.
+            Our mixed-method results reveal three distinct
+            reflection types and show that T2 encourages more
+            frequent, strategic, and generative reflection,
+            fostering diagnostic reasoning and goal redefinition.
+            These findings offer insights into how LLM-based tools
+            foster deeper creative engagement through structured,
+            behaviorally grounded reflection support.
+          </p>
+
+          <div class="link-row">
+
+            <a
+              class="mini-link"
+              href="https://dl.acm.org/doi/full/10.1145/3715070.3749234"
+              rel="noopener"
+              target="_blank">
+              Paper ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- ==================== 06 / MEMORY REMEDY ==================== -->
+
+      <!-- Memory Remedy / No image -->
+
+<article
+  class="research-row"
+  id="memory-remedy"
+  style="grid-template-columns: 1fr;">
+
+  <div>
+
+    <div class="eyebrow">
+      VINCI 2024 / Interactive storytelling
+    </div>
+
+    <h2>
+      Memory Remedy: An AI-Enhanced Interactive Story
+      Exploring Human-Robot Interaction and Companionship
+    </h2>
+
+    <p class="authors">
+      <strong>Lei HAN</strong>,
+      Yu Zhou, Qiongyan Chen, David Yip
+    </p>
+
+    <p>
+      We present an AIGC-powered, multimodal interactive
+      storytelling experience called <em>Memory Remedy</em>.
+      Through a flashback-based narrative, audiences
+      gradually uncover the relationship between a robot
+      protagonist and older adults. The story explores
+      themes of life, memory, and post-human care, encouraging
+      reflection on the future role of robotic companionship
+      and the relationship between AI and humanity.
+    </p>
+
+    <div class="link-row">
+
+      <a
+        class="mini-link"
+        href="https://dl.acm.org/doi/full/10.1145/3678698.3687186"
+        rel="noopener"
+        target="_blank">
+        Paper ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</article>
+
+
+      <!-- ==================== 07 / SILVERCYCLING ==================== -->
+
+      <article class="research-row" id="silvercycling">
+
+        <img
+          src="assets/images/silvercycling.webp"
+          alt="Project figure for SilverCycling"
+          loading="lazy"
+        />
+
+        <div>
+
+          <div class="eyebrow">
+            IMWUT / UbiComp 2024 / Age-inclusive VR
+          </div>
+
+          <h2>
+            SilverCycling: exploring the impact of bike-based
+            locomotion on spatial orientation for older adults in VR
+          </h2>
+
+          <p class="authors">
+            Qiongyan Chen, Zhiqing Wu, Yucheng Liu,
+            <strong>Lei HAN</strong>,
+            Zisu Li, Mingming Fan
+          </p>
+
+          <p>
+            We present SilverCycling, a VR bike-based locomotion
+            technique designed to support spatial orientation
+            for older adults in virtual environments. To examine
+            the impact of natural motion-based locomotion, we
+            conducted a user study with 16 older adults comparing
+            SilverCycling with joystick-based navigation. Results
+            suggest that SilverCycling can improve spatial
+            orientation and enhance user experience in open-road
+            urban environments. Our findings provide insights
+            and design recommendations for developing more
+            accessible and age-friendly VR locomotion systems.
+          </p>
+
+          <div class="link-row">
+
+            <a
+              class="mini-link"
+              href="https://dl.acm.org/doi/abs/10.1145/3678522"
+              rel="noopener"
+              target="_blank">
+              Paper ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- ==================== 08 / MIGRANT WORKER POETRY ==================== -->
+
+      <article class="research-row" id="migrant-worker-poetry-vr">
+
+        <img
+          src="assets/images/migrant-worker-poetry-vr.webp"
+          alt="Project figure for Migrant Worker Poetry in VR"
+          loading="lazy"
+        />
+
+        <div>
+
+          <div class="eyebrow">
+            VINCI 2023 / Immersive storytelling
+          </div>
+
+          <h2>
+            An Interactive VR Game Featuring the Story of
+            Migrant Worker Poet in Southwest China
+          </h2>
+
+          <p class="authors">
+            Mingnan We, Yu Zhou, <strong>Lei HAN</strong>
+          </p>
+
+          <p>
+            This work explores the use of VR art and interactive
+            storytelling to create an immersive narrative
+            experience based on a poetry collection. Through a
+            VR game, the project examines the relationship between
+            labor and social networks in the context of
+            technological innovation. By combining textual
+            expression, visual effects, and empathetic storytelling,
+            the experience connects virtual and physical worlds
+            while demonstrating the potential of poetry-driven
+            VR narratives.
+          </p>
+
+          <div class="link-row">
+
+            <a
+              class="mini-link"
+              href="https://dl.acm.org/doi/abs/10.1145/3615522.3615577"
+              rel="noopener"
+              target="_blank">
+              Paper ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==================== FOOTER ==================== -->
+
+  <footer class="wrap footer">
+
+    <div>
+
+      <a class="wordmark" href="index.html">
+        LEI HAN<span class="mark">✳</span>
+      </a>
+
+      <p>Research · Art · Design</p>
+
+    </div>
+
+    <div>
+
+      <a href="mailto:lhan229@connect.hkust-gz.edu.cn">
+        Email ↗
+      </a>
+
+      <a
+        href="https://scholar.google.com/citations?user=bRNwbZoAAAAJ&amp;hl=en"
+        rel="noopener"
+        target="_blank">
+        Google Scholar ↗
+      </a>
+
+    </div>
+
+    <small>© Lei Han 2026</small>
+
+  </footer>
+
+</body>
+</html>
