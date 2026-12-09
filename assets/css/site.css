@@ -1002,3 +1002,9 @@ nav a[aria-current=page]::after {
 .cv-actions .cv-pill {
   white-space: nowrap;
 }
+
+/* Highlight bold text in About page */
+.bio strong {
+  color: #A24E30;
+  font-weight: 700;
+}
