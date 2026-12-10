@@ -2,7 +2,7 @@
 
 :root {
   color-scheme: light;
-  --bg: #f8f5ef;
+  --bg: #ffffff;
   --fg: #26231f;
   --muted: #625e56;
   --faint: #756f65;
@@ -165,7 +165,7 @@ nav a[aria-current=page]::after {
 
 .home-intro {
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(180px,26%);
+  grid-template-columns: minmax(0,1fr) minmax(180px,32%);
   gap: clamp(24px,6vw,72px);
   align-items: start;
   padding-block: 64px 49px;
@@ -237,30 +237,32 @@ nav a[aria-current=page]::after {
 .intro-portrait {
   margin-top: 28px;
   min-width: 0;
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
 }
 
 .portrait-frame {
   position: relative;
-  padding: 9px;
-  border: 1px solid var(--line);
-  background: #eee9df;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 .portrait-frame img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  filter: saturate(.65);
+  aspect-ratio: auto;
+  object-fit: contain;
+  filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .portrait-annotation {
-  position: absolute;
-  right: -13px;
-  top: -22px;
-  width: 65px;
-  color: var(--accent);
-  pointer-events: none;
+  display: none;
 }
 
 .intro-portrait figcaption {
@@ -868,7 +870,7 @@ nav a[aria-current=page]::after {
   .home-intro {
     padding-block: 35px;
     gap: 22px;
-    grid-template-columns: 1fr 26%;
+    grid-template-columns: minmax(0,1fr) minmax(0,34%);
     align-items: start;
   }
 
@@ -927,7 +929,9 @@ nav a[aria-current=page]::after {
 
   .intro-portrait {
     margin-top: 0;
-    width: 160px;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto 12px;
     grid-row: 1;
     display: block;
   }
@@ -1094,259 +1098,114 @@ h1, h2, h3, .wordmark, .page-title {
   font-weight: 600;
 }
 
-/* ==================== 动态渐变背景 ==================== */
+/* ==================== 动态磨砂渐变及鼠标晕染 ==================== */
 
 body {
-  background: linear-gradient(
-    -45deg,
-    #ffffff, #e2eaf1, #ffffff, #d4dfe9
-  );
-
-  background-size: 400% 400%;
-  background-attachment: fixed;
-
-  animation: gradientFlow 15s ease infinite;
+  background: var(--bg);
+  isolation: isolate;
 }
 
-
-/* 渐变动画 */
+/* 缓慢移动的底层渐变，保留白色主调 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(120deg, #ffffff 12%, #e0eaf7 37%, #fff5ed 60%, #d9e6f5 85%, #ffffff);
+  background-size: 240% 240%;
+  animation: gradientFlow 18s ease-in-out infinite;
+}
 
 @keyframes gradientFlow {
-
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
-
-/* 无障碍设置：尊重用户减少动态效果的偏好 */
-
-@media (prefers-reduced-motion: reduce) {
-
-  body {
-    animation: none;
-  }
-
+/* 细微颗粒纹理：模拟磨砂纸面 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
-/* ==================== 鼠标交互式渐变背景 ==================== */
-
-body {
-  background: #ffffff;
-  isolation: isolate;
-  animation: none;
-}
-
-
-/* 鼠标移动时的柔和光晕 */
-
+/* 鼠标经过时出现柔和的彩色光晕 */
 .cursor-glow {
   position: fixed;
-
-  width: 600px;
-  height: 600px;
-
+  top: 0;
+  left: 0;
+  width: 580px;
+  height: 580px;
   border-radius: 50%;
-
-  background: radial-gradient(
-    circle,
-    rgba(162, 78, 48, 0.18) 0%,
-    rgba(235, 180, 145, 0.15) 30%,
-    rgba(190, 210, 230, 0.12) 50%,
-    transparent 72%
-  );
-
-  transform: translate(-50%, -50%);
-
   pointer-events: none;
   z-index: -1;
-
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle,
+    rgba(162, 78, 48, .34) 0%,
+    rgba(236, 167, 124, .32) 28%,
+    rgba(127, 166, 216, .24) 52%,
+    transparent 72%);
+  filter: blur(24px);
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity .35s ease;
 }
 
-
-/* 鼠标点击时的晕染 */
-
+/* 点击时：多层不规则流体晕染，每层独立变形、旋转与扩散 */
 .ink-bloom {
   position: fixed;
-
-  width: 650px;
-  height: 650px;
-
-  border-radius: 50%;
-
-  background: radial-gradient(
-    circle,
-    rgba(162, 78, 48, 0.40) 0%,
-    rgba(235, 180, 145, 0.28) 25%,
-    rgba(190, 210, 230, 0.20) 50%,
-    transparent 72%
-  );
-
+  width: 340px;
+  height: 260px;
   pointer-events: none;
   z-index: -1;
-
-  animation: inkSpread 3s ease-out forwards;
+  border-radius: var(--shape-a);
+  background:
+    radial-gradient(ellipse at 22% 32%, var(--ink-a) 0%, transparent 68%),
+    radial-gradient(ellipse at 76% 35%, var(--ink-b) 0%, transparent 70%),
+    radial-gradient(ellipse at 55% 78%, var(--ink-c) 0%, transparent 68%);
+  filter: blur(16px);
+  animation: inkSpread var(--duration, 4.2s) ease-out forwards;
+  will-change: transform, opacity, border-radius;
 }
-
-
-/* 晕染扩散动画 */
 
 @keyframes inkSpread {
-
   0% {
-    transform: translate(-50%, -50%) scale(0.1);
-    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--rotation)) scale(.12, .16);
+    border-radius: var(--shape-a);
+    opacity: .95;
   }
-
-  30% {
-    opacity: 0.9;
+  35% {
+    border-radius: var(--shape-b);
+    opacity: .95;
   }
-
+  65% {
+    border-radius: var(--shape-c);
+    opacity: .65;
+  }
   100% {
-    transform: translate(-50%, -50%) scale(1.6);
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      rotate(calc(var(--rotation) + var(--turn))) scale(var(--scale-x), var(--scale-y));
+    border-radius: var(--shape-a);
     opacity: 0;
   }
-
 }
-
-
-/* 无障碍设置 */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .cursor-glow,
-  .ink-bloom {
-    display: none;
-  }
-
-}
-
-/* ==================== 鼠标交互式晕染 ==================== */
-
-(() => {
-
-  // 创建鼠标光晕
-
-  const glow = document.createElement("div");
-
-  glow.className = "cursor-glow";
-
-  document.body.appendChild(glow);
-
-
-  // 鼠标移动
-
-  document.addEventListener("pointermove", (event) => {
-
-    if (event.pointerType === "touch") return;
-
-    glow.style.left = event.clientX + "px";
-    glow.style.top = event.clientY + "px";
-
-    glow.style.opacity = "1";
-
-  });
-
-
-  // 鼠标离开页面
-
-  document.documentElement.addEventListener("pointerleave", () => {
-
-    glow.style.opacity = "0";
-
-  });
-
-
-  // 鼠标点击，产生扩散晕染
-
-  document.addEventListener("pointerdown", (event) => {
-
-    if (event.button !== 0) return;
-
-    if (window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches) return;
-
-    const bloom = document.createElement("div");
-
-    bloom.className = "ink-bloom";
-
-    bloom.style.left = event.clientX + "px";
-    bloom.style.top = event.clientY + "px";
-
-    document.body.appendChild(bloom);
-
-
-    // 动画结束后删除，避免积累
-
-    setTimeout(() => {
-
-      bloom.remove();
-
-    }, 3000);
-
-  });
-
-})();
-
-/* ==================== 首页无边框照片 ==================== */
-
-.intro-portrait {
-  display: block;
-  width: 320px;
-  max-width: 100%;
-}
-
-/* 彻底移除照片及外层容器的装饰 */
-
-.intro-portrait,
-.intro-portrait img {
-  border: none !important;
-  outline: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  padding: 0 !important;
-}
-
-/* 移除装饰性相框 */
-
-.intro-portrait::before,
-.intro-portrait::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* 保留照片原始比例 */
-
-.intro-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-/* ==================== 手机端 ==================== */
 
 @media (max-width: 520px) {
+  .cursor-glow { display: none; }
+  .ink-bloom { width: 240px; height: 185px; filter: blur(12px); }
+}
 
-  .intro-portrait {
-    display: block;
-    width: 100%;
-    max-width: 360px;
-    margin: 0 auto 24px;
-    grid-row: 1;
-  }
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .cursor-glow, .ink-bloom { display: none; }
+}
 
+/* 打印 CV 时不打印背景动画或颗粒 */
+@media print {
+  body { background: white; }
+  body::before, body::after, .cursor-glow, .ink-bloom { display: none !important; }
 }
