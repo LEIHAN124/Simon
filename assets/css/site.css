@@ -1299,3 +1299,73 @@ body {
   });
 
 })();
+
+    /* ==================== 首页个人照片 ==================== */
+
+/* 电脑端 */
+
+.intro-portrait {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+
+.intro-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+
+/* ==================== 手机端个人照片 ==================== */
+
+@media (max-width: 520px) {
+
+  .intro-portrait {
+    display: block;
+
+    width: 320px;
+    max-width: 100%;
+
+    margin: 0 auto 24px;
+    padding: 0;
+
+    grid-row: 1;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+
+  .intro-portrait img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+}
