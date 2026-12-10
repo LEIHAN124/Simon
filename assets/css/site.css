@@ -1093,3 +1093,47 @@ h1, h2, h3, .wordmark, .page-title {
   font-family: var(--font-display);
   font-weight: 600;
 }
+
+/* ==================== 动态渐变背景 ==================== */
+
+body {
+  background: linear-gradient(
+    -45deg,
+    #ffffff, #e2eaf1, #ffffff, #d4dfe9
+  );
+
+  background-size: 400% 400%;
+  background-attachment: fixed;
+
+  animation: gradientFlow 18s ease infinite;
+}
+
+
+/* 渐变动画 */
+
+@keyframes gradientFlow {
+
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+
+}
+
+
+/* 无障碍设置：尊重用户减少动态效果的偏好 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  body {
+    animation: none;
+  }
+
+}
