@@ -1209,3 +1209,9 @@ body::after {
   body { background: white; }
   body::before, body::after, .cursor-glow, .ink-bloom { display: none !important; }
 }
+
+/* 暂时隐藏艺术作品 */
+
+.project-grid[hidden] {
+  display: none !important;
+}
